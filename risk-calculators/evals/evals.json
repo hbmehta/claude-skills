@@ -1,0 +1,119 @@
+{
+  "skill_name": "risk-calculators",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My patient has AFib. She's 72 years old, has hypertension (well controlled on meds), type 2 diabetes, and had a TIA two years ago. No heart failure, no history of MI or vascular disease. Should I anticoagulate her?",
+      "expected_output": "Skill should identify CHA2DS2-VASc, confirm with user, compute score of 6 (H=1, A=1 age 65-74, D=1, S2=2, Sc=1), label as High risk with ~9.8% annual stroke risk, and recommend oral anticoagulation.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "correct-calculator-identified",
+          "description": "Output uses CHA2DS2-VASc score (not a different calculator)",
+          "type": "contains"
+        },
+        {
+          "id": "correct-total-score",
+          "description": "Total score is 6 out of 9",
+          "type": "contains"
+        },
+        {
+          "id": "correct-risk-category",
+          "description": "Risk category is labeled High",
+          "type": "contains"
+        },
+        {
+          "id": "correct-annual-stroke-risk",
+          "description": "States approximately 9.8% annual stroke risk",
+          "type": "contains"
+        },
+        {
+          "id": "anticoagulation-recommended",
+          "description": "Recommends oral anticoagulation",
+          "type": "contains"
+        },
+        {
+          "id": "structured-table-present",
+          "description": "Output includes a markdown table listing each criterion with points",
+          "type": "contains"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I want to check the bleeding risk for my AFib patient who I'm planning to start on anticoagulation. He's 68, has hypertension that's uncontrolled (last BP was 170/95), drinks about 10 beers a week, and takes aspirin 81mg daily. No prior bleeding, no liver or kidney disease, no history of stroke. His INRs have been stable.",
+      "expected_output": "Skill should identify HAS-BLED, confirm with user, compute score of 4 (H=1 uncontrolled HTN, E=1 age>65, D=1 aspirin, D=1 alcohol >8/week), label as High bleeding risk, mention modifiable risk factors, and clarify this does not contraindicate anticoagulation.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "correct-calculator-identified",
+          "description": "Output uses HAS-BLED score",
+          "type": "contains"
+        },
+        {
+          "id": "correct-total-score",
+          "description": "Total score is 4 out of 9",
+          "type": "contains"
+        },
+        {
+          "id": "correct-risk-category",
+          "description": "Risk category is labeled High",
+          "type": "contains"
+        },
+        {
+          "id": "modifiable-factors-mentioned",
+          "description": "Mentions addressing modifiable bleeding risk factors (BP control, alcohol, aspirin)",
+          "type": "contains"
+        },
+        {
+          "id": "no-anticoag-contraindication",
+          "description": "Does not state that anticoagulation is contraindicated or should be withheld",
+          "type": "not_contains"
+        },
+        {
+          "id": "structured-table-present",
+          "description": "Output includes a markdown table listing each criterion with points",
+          "type": "contains"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "58 year old male comes to the ED with 3 hours of substernal chest pressure radiating to his left arm, diaphoretic. EKG shows 1.5mm ST depression in V4-V6. He has HTN, hypercholesterolemia, and is a current smoker. Initial troponin is 2.5x the upper limit of normal.",
+      "expected_output": "Skill should identify HEART Score, confirm with user, compute score of 8 (H=2 highly suspicious, E=2 significant ST deviation, A=1 age 45-65, R=2 3 risk factors, T=1 1-3x ULN), label as High risk with ~65% MACE, and recommend early invasive strategy.",
+      "files": [],
+      "assertions": [
+        {
+          "id": "correct-calculator-identified",
+          "description": "Output uses HEART Score (not TIMI or another cardiac calculator)",
+          "type": "contains"
+        },
+        {
+          "id": "correct-total-score",
+          "description": "Total score is 8 out of 10",
+          "type": "contains"
+        },
+        {
+          "id": "correct-risk-category",
+          "description": "Risk category is labeled High",
+          "type": "contains"
+        },
+        {
+          "id": "correct-mace-risk",
+          "description": "States approximately 65% 6-week MACE risk",
+          "type": "contains"
+        },
+        {
+          "id": "invasive-strategy-recommended",
+          "description": "Recommends early invasive strategy or urgent cardiology referral",
+          "type": "contains"
+        },
+        {
+          "id": "structured-table-present",
+          "description": "Output includes a markdown table listing each HEART component with scores",
+          "type": "contains"
+        }
+      ]
+    }
+  ]
+}
