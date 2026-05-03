@@ -33,9 +33,25 @@ Example:
 - If the user confirms that required data is unavailable, do NOT compute the score. Respond:
   > "I'm unable to calculate the [Score] without [missing variable(s)]. Please provide this information when available."
 
-### Step 4: Compute and present results
+### Step 4: Compute the score using the calculator script
 
-Use the structured markdown card format below. Double-check your arithmetic before presenting.
+**Always use the script** — do not do arithmetic yourself. Run:
+
+```bash
+python3 <skill_dir>/scripts/calculate.py <calculator> '<json_variables>'
+```
+
+Where `<calculator>` is one of: `chadsvasc`, `hasbled`, `heart`
+
+The JSON variables for each calculator:
+
+**chadsvasc:** `{"chf": bool, "hypertension": bool, "age": int, "diabetes": bool, "stroke_tia": bool, "vascular_disease": bool, "sex": "male"|"female"}`
+
+**hasbled:** `{"hypertension_uncontrolled": bool, "abnormal_renal": bool, "abnormal_liver": bool, "stroke_history": bool, "bleeding_history": bool, "labile_inr": bool, "age": int, "drugs": bool, "alcohol": bool}`
+
+**heart:** `{"history": 0|1|2, "ecg": 0|1|2, "age": int, "risk_factors": 0|1|2, "troponin": 0|1|2}`
+
+The script returns JSON with the score, risk category, criteria breakdown, and recommendation. Use that output to populate the markdown card below.
 
 ## Output Format
 
